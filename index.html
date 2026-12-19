@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LayerPair · Print planning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#182e2c;font:16px 'Segoe UI',sans-serif}main{max-width:1320px;margin:auto;padding:0 34px 60px}header,.row,.bar,.stat,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:76px;border-bottom:1px solid #cad2ca}strong{font-size:24px;letter-spacing:-1px}small,label,.tag{font:600 12px Consolas,monospace;text-transform:uppercase;letter-spacing:1px}button,select,input{font:inherit;border:1px solid #c2cdc5;background:white;color:inherit;padding:10px 14px;border-radius:8px;max-width:100%}button,select{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:#206653}button.dark{background:#173632;color:white}h1{font-size:clamp(32px,3.2vw,50px);letter-spacing:-2px;margin:0 0 6px;line-height:1.15}p{margin:0;color:#526763;line-height:1.5}.row{margin:26px 0}.tag{background:#ffe1c7;color:#853400;border-radius:25px;padding:8px 13px}.logo{display:inline-block;background:repeating-linear-gradient(#ee6728 0 5px,transparent 5px 8px);width:29px;height:29px;transform:skew(-20deg);vertical-align:middle;margin:0 12px 5px 4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid #d3d9d0;padding:22px;border-radius:16px;min-width:0}.win{background:#163c37;color:white;border-color:#163c37}.stat{margin:14px 0 16px;align-items:baseline}.stat b{font-size:42px;letter-spacing:-2px}.stat span{font-size:18px}.win .tag{background:#bef1d1;color:#104332}h2{font-size:21px;margin:0;letter-spacing:-.5px}.plate{background:#f0f2ee;border:1px solid #d7ddd6;border-radius:10px;padding:12px;margin-top:8px;color:#1b3532}.win .plate{background:#28504a;border-color:#436560;color:white}.line{gap:9px;font:14px Consolas;margin-top:5px}.line i{font-style:normal;width:15px}.strip{height:15px;display:flex;flex:1;overflow:hidden;border:1px solid #839792;border-radius:3px}.strip span{flex:1;border-right:1px solid #87939366}.B{background:#0e161b}.W{background:#fff}.X{background:linear-gradient(150deg,#141e25 49%,#fff 51%)}.mark{background:#ff8542}.legend{display:flex;align-items:center;gap:15px;font-size:14px;margin:16px 0;flex-wrap:wrap}.legend i{display:inline-block;width:13px;height:13px;vertical-align:middle;border:1px solid #92a199;margin-right:5px;border-radius:3px}.bar{flex-wrap:wrap}.bench{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 20px}.bench button{text-align:left;font-size:14px;padding:13px 16px;background:transparent}.bench b{display:block;font-size:21px;margin-top:3px}.bench [aria-pressed=true]{background:white;border-color:#e96a28;box-shadow:inset 4px 0 #e96a28}.bench button:last-child{color:#17644e;cursor:default}details{background:white;border-radius:12px;padding:17px;margin:12px 0}summary{font-weight:650;cursor:pointer}details p{margin:12px 0}input[type=number]{width:100px}.job{display:flex;align-items:center;gap:10px;margin:8px 0}.job input{flex:1;min-width:0;font-family:Consolas}#err{color:#9e3000}.muted{opacity:.78}.badge{color:#a8410d;font-weight:600}footer{font-size:14px;margin-top:18px}a{color:#196355}
+@media(max-width:780px){main{padding:0 14px 40px}.grid{grid-template-columns:1fr}.bench{grid-template-columns:1fr 1fr}.row{align-items:start;flex-direction:column}header .tag{display:none}.panel{padding:16px}.stat b{font-size:32px}.stat span{font-size:15px}h2{font-size:18px}.bar{gap:9px}}
+</style>
+<main>
+<header><strong><i class="logo"></i>LayerPair</strong><span class="tag">Purge simulation · Two colors</span><button id="export" class="dark">Export report ↓</button></header>
+<div class="row"><div><h1>Which jobs belong together?</h1><p>Compare color changes across the same print orders, layer by layer.</p></div><select id="preset" aria-label="Sample orders"></select></div>
+<div class="grid" id="plans"></div>
+<div class="legend"><b>Layers →</b><span><i class="B"></i>Black</span><span><i class="W"></i>White</span><span><i class="X"></i>Both</span><span><i class="mark"></i>Both colors needed on plate</span><span id="rates"></span></div>
+<div class="bar"><small>Compare modeled purge · select a baseline</small><span class="badge" id="gap"></span></div>
+<div id="bench" class="bench"></div>
+<details id="proof"><summary>View the Bambu Studio experiment · 4 tiles</summary><h2 style="margin-top:20px">Same four parts. Two ways to fill two plates.</h2><p>Fixed reference run · A1 · 0.4 mm nozzle · PLA Basic · 0.20 mm layers · Prime tower on · 220 mm³ per transition</p><div class="grid"><div class="panel"><small>AB + CD / Queue</small><h1>7.697 g</h1>20 switches · 49.2 min · 5.938 g outside models</div><div class="panel win"><small>AC + BD / Paired</small><h1>3.038 g</h1>2 switches · 22.5 min · 1.279 g outside models</div></div><p><b>60.5% less estimated total filament for this example.</b> Bambu Studio 02.09.02.65 estimates, not physical measurements. The greedy rule finds the same pairs here. This fixed report does not change with your edits. <a href="evidence/summary.csv">Source CSV</a></p><p>Across 500 synthetic eight-job queues the exact planner saved 1.67% in aggregate modeled purge vs greedy and tied it in 267 cases. Run node check.js to reproduce.</p></details><details id="editor"><summary>Edit jobs &amp; purge volumes</summary><p>Enter layers from bottom to top. B = black, W = white, X = both. Up to 12 jobs, 200 layers each.</p>
+<div class="bar"><label>Black → white (mm³) <input type="number" min="1" max="9999" id="bw" value="150"></label><label>White → black (mm³) <input type="number" min="1" max="9999" id="wb" value="50"></label></div>
+<div id="jobs"></div><div class="bar"><button id="add">+ Add job</button><button class="dark" id="apply">Apply &amp; compare</button></div><p id="err" role="alert"></p></details>
+<details><summary>How to read this estimate</summary><p>Each plate holds one or two compatible parts. Each layer must print every required color. Dark strips and white strips are individual orders. The thin orange trace flags layers that require both colors. Transitions can also happen between layers.</p><p>Queue pairs neighbors. Separate gives each job a plate. Greedy takes the largest positive pair saving first. Exact checks every grouping through dynamic programming, including single jobs. All four use the same minimum-cost color ordering within each plate.</p><p>The A1 example uses 220 mm³ each way. Other presets follow <a href="https://help.prusa3d.com/article/purging-volumes-mmu_125097">Prusa's purge example</a>. The first color on each plate is free. This assumes a shared layer height, compatible profiles, sufficient bed space and no required color order. It excludes start-up waste, towers, supports, travel, time and defects. Verify in a slicer before printing.</p></details>
+<footer>LayerPair &nbsp; / &nbsp; Offline planning study · Synthetic examples · No printer commands</footer>
+</main>
+<script src="engine.js"></script>
+<script>
+const el=id=>document.getElementById(id),names={queue:'Queue order',separate:'Separate jobs',greedy:'Greedy pairing',optimal:'Exact plan'};
+let jobs,bw,wb,report,base='queue';
+const fmt=n=>n.toLocaleString('en-US');
+function stripe(s,len,trace=false){
+ return '<div class="strip">'+[...s.padEnd(len,'-')].map(c=>'<span class="'+(trace?(c==='X'?'mark':''):c)+'"></span>').join('')+'</div>';
+}
+function panel(key,tag){
+ const r=report[key],max=Math.max(...jobs.map(j=>j.layers.length));
+ return '<section class="panel '+(tag?'win':'')+'"><div class="bar"><h2>'+names[key]+'</h2><small class="tag">'+(tag||'Baseline')+'</small></div><div class="stat"><div><b>'+fmt(r.volume)+'</b> mm³</div><span>'+r.changes+' switches · '+r.plates.length+' plate'+(r.plates.length===1?'':'s')+'</span></div>'+r.plates.map((p,i)=>'<div class="plate"><div class="bar"><small>Plate 0'+(i+1)+' · '+p.ids.join(' + ')+'</small><small>'+fmt(p.volume)+' mm³</small></div>'+p.ids.map(id=>'<div class="line"><i>'+id+'</i>'+stripe(jobs.find(j=>j.id===id).layers,max)+'</div>').join('')+'<div class="line"><i>Σ</i>'+stripe(p.layers,max,true)+'</div></div>').join('')+'</section>';
+}
+function render(){
+ const v=report[base].volume,d=v-report.optimal.volume;
+ el('plans').innerHTML=panel(base)+panel('optimal',d? (100*d/v).toFixed(1)+'% less purge':'Same purge');
+ el('gap').textContent=fmt(d)+' mm³ avoided vs '+names[base].toLowerCase();
+ el('rates').textContent='B→W '+bw+' · W→B '+wb+' mm³';
+ el('bench').innerHTML=Object.keys(names).map(k=>'<button id="'+k+'" aria-pressed="'+(k===base)+'" '+(k==='optimal'?'disabled':'')+'>'+names[k]+'<b>'+fmt(report[k].volume)+' mm³</b></button>').join('');
+ for(const k of ['queue','separate','greedy'])el(k).onclick=()=>{base=k;render()};
+}
+function add(id,s){
+ const div=document.createElement('div');div.className='job';
+ div.innerHTML='<b>'+id+'</b><input aria-label="Job '+id+'" maxlength="200"><button aria-label="Remove '+id+'">×</button>';
+ div.querySelector('input').value=s;div.querySelector('button').onclick=()=>div.remove();el('jobs').append(div);
+}
+el('add').onclick=()=>{const id=[...'ABCDEFGHIJKL'].find(x=>![...document.querySelectorAll('.job b')].some(b=>b.textContent===x));if(id)add(id,'BW')};
+el('apply').onclick=()=>{
+ const list=[...document.querySelectorAll('.job')].map(d=>({id:d.firstChild.textContent,layers:d.querySelector('input').value.trim().toUpperCase()}));
+ try{const b=+el('bw').value,w=+el('wb').value;report=LP.solve(list,b,w);jobs=list;bw=b;wb=w;el('preset').value='custom';el('editor').open=false;el('err').textContent='';render();scrollTo(0,0)}catch(e){el('err').textContent=e.message}
+};
+LP.presets.forEach((p,i)=>el('preset').add(new Option(p.name,i)));el('preset').add(new Option('Custom orders','custom'));el('preset').lastChild.disabled=true;
+el('preset').onchange=()=>{el('proof').open=false;jobs=LP.presets[+el('preset').value].jobs;bw=wb=220;if(el('preset').value!=='0'){bw=150;wb=50}el('bw').value=bw;el('wb').value=wb;el('err').textContent='';el('jobs').innerHTML='';jobs.forEach(j=>add(j.id,j.layers));report=LP.solve(jobs,bw,wb);base='queue';el('editor').open=false;render()};
+el('preset').onchange();
+el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({model:'Transition purge simulation only, mm³. First load free per plate.',jobs,bw,wb,base,report},null,2)],{type:'application/json'}));a.download='layerpair.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+</script></html>
+
+

@@ -1,7 +1,7 @@
 'use strict';
 const LP = (() => {
   const presets = [
-    ['Inverted bands', ['B'.repeat(10)+'W'.repeat(10),'W'.repeat(10)+'B'.repeat(10),'B'.repeat(10)+'W'.repeat(10),'W'.repeat(10)+'B'.repeat(10)]],
+    ['A1 · Four tiles', ['B'.repeat(5)+'W'.repeat(5),'W'.repeat(5)+'B'.repeat(5),'B'.repeat(5)+'W'.repeat(5),'W'.repeat(5)+'B'.repeat(5)]],
     ['Workshop mix', ['BBBBBBXXWWWW','WWWXXBBBBBBB','BBXXWWWWXXBB','BBBBBXXWWWWW','WWXXBBBBBBBB','BBBBBWWWXXBB']],
     ['Keep apart', ['BBBBBBBBBBBB','WWWWWWWWWWWW']],
     ['Mixed layers', ['BXXBBBBWWXXB','WWWBBBBBWWWW','BWXXBBXXWWWW','WXXBWWBBXXWW','BBWWXXBB']]
@@ -69,3 +69,4 @@ const LP = (() => {
   return {presets,solve};
 })();
 if(typeof module!=='undefined')module.exports=LP;
+
