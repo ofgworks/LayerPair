@@ -1,0 +1,4 @@
+evidence/*
+!evidence/*.ps1
+!evidence/summary.csv
+!evidence/??.result.json
